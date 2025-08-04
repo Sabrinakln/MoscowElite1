@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moscow Elite - Exclusive luxury concierge service for affluent clients from Middle East and China. We provide bespoke experiences, from VIP events and private travel to gourmet dining and personal shopping in Russia.">
+    <title>Moscow Elite - Premium Luxury Concierge</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold:#e6c478;
+            --dark-gold: #B8860B;
+            --black: #121212;
+            --dark-gray: #1E1E1E;
+            --light-gray: #F5F5F5;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--light-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+        
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 5px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 18, 18, 0.95);
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gold);
+        }
+        
+        .logo img {
+            height: 55px;
+            margin-right: 30px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .logo-text span {
+            color: var(--white);
+            font-weight: 400;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 15px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+        }
+       
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1516738901171-8eb4fccebd41?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--light-gray);
+            max-width: 600px;
+        }
+        
+        .hero-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            border: 2px solid var(--gold);
+        }
+        
+        .hero-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 10%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--dark-gray);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        .service-content p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: var(--dark-gray);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-details {
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            color: var(--gold);
+            font-size: 1.2rem;
+            min-width: 30px;
+        }
+        
+        .contact-text h4 {
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-text a:hover {
+            color: var(--gold);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 5px;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Fix for select background on some browsers */
+        .contact-form select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+        
+        .submit-btn {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .submit-btn:hover {
+            background: var(--dark-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--black);
+            padding: 50px 10% 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Footer newsletter form */
+        .footer-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-form input {
+            padding: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            border-radius: 5px;
+        }
+
+        .footer-form button {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .footer-form button:hover {
+            background: var(--dark-gold);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+
+            header {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                width: 100%;
+                order: 2;
+                display: none;
+                background: var(--dark-gray);
+                position: fixed;
+                top: 80px;
+                left: 0;
+                height: 100%;
+                overflow-y: auto;
+                transition: transform 0.3s ease-in-out;
+                transform: translateX(-100%);
+            }
+
+            nav.active {
+                display: flex;
+                flex-direction: column;
+                transform: translateX(0);
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 40px 0;
+            }
+            
+            .nav-btn {
+                display: block;
+            }
+            
+            .lang-switcher {
+                display: none; /* Hide main language switcher on mobile */
+            }
+
+            .mobile-lang-switcher {
+                display: block;          
+             
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            section {
+                padding: 80px 5%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo" aria-label="Moscow Elite home">
+            <img src="lr.png" alt="Moscow Elite Logo">
+            <span class="logo-text">Moscow<span>Elite</span></span>
+        </a>
+        <button class="nav-btn" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+            <i class="fas fa-bars"></i>
+        </button>       
+        <nav id="navMenu">
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="home">Home</a></li>
+                <li><a href="#about" data-i18n="about">About Us</a></li>
+                <li><a href="#services" data-i18n="services">Services</a></li>
+                <li><a href="#contact" data-i18n="contact">Contact</a></li>
+                <li class="mobile-lang-switcher">
+                    <select id="language-select-mobile" onchange="setLanguage(this.value)" aria-label="Language selector">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic</option>
+                        <option value="zh">Chinese</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">Exclusive Luxury Experiences in Moscow Elite </h1>
+            <p data-i18n="hero_subtitle">Moscow Elite is your premier concierge service, offering bespoke luxury experiences for discerning clients from the Middle East and China seeking the finest that Russia has to offer.</p>
+            <a href="#contact" class="hero-btn" data-i18n="request_concierge">Request Concierge</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2 data-i18n="about_title">About Moscow Elite</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 data-i18n="about_heading">Redefining Luxury Concierge Services</h3>
+                <p data-i18n="about_p1">Founded in 2025, Moscow Elite has established itself as the premier luxury concierge service for high-net-worth individuals from the Middle East and China. We specialize in creating bespoke experiences that showcase the very best of Russian culture, luxury, and exclusivity.</p>
+                <p data-i18n="about_p2">Our multilingual team of luxury specialists understands the unique preferences and cultural expectations of our international clientele. With extensive connections across Moscow's elite circles, we provide access to experiences beyond the reach of ordinary travelers.</p>
+                <p data-i18n="about_p3">Whether you seek exclusive access to high-profile events, private viewings of Russia's cultural treasures, or bespoke luxury shopping experiences, Moscow Elite transforms your aspirations into unforgettable realities.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://strattonamenities.com/wp-content/uploads/2025/02/Photo3-Stratton-Amenities-Redefining-Luxury-Living.webp" alt="Luxury interior of Moscow Elite, a private jet.">
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2 data-i18n="services_title">Our Premium Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Exclusive Events">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 data-i18n="service1_title">Exclusive Events Access</h3>
+                    <p data-i18n="service1_desc">VIP access to Moscow's most exclusive events, from ballet premieres at the Bolshoi to private gallery openings and high-society gatherings.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.C_z8u3SIdB0INdq54puqwgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Luxury Transportation">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 data-i18n="service2_title">Luxury Transportation</h3>
+                    <p data-i18n="service2_desc">Chauffeur-driven luxury vehicles, private jet charters, and helicopter transfers for seamless travel throughout Russia.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP._V2hp0oUX4tGcec9eGfToQHaFT?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Personal Shopping">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <h3 data-i18n="service3_title">Personal Shopping</h3>
+                    <p data-i18n="service3_desc">After-hours access to luxury boutiques, personal stylists, and curated shopping experiences with Russia's finest designers.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Gourmet Dining">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 data-i18n="service4_title">Gourmet Dining</h3>
+                    <p data-i18n="service4_desc">Reservations at Michelin-starred restaurants, private chef experiences, and exclusive culinary tours of Moscow's finest establishments.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Luxury Accommodations">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 data-i18n="service5_title">Luxury Accommodations</h3>
+                    <p data-i18n="service5_desc">Access to exclusive penthouse suites, private residences, and luxury hotel partnerships throughout Moscow and beyond.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cultural Experiences">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 data-i18n="service6_title">Cultural Experiences</h3>
+                    <p data-i18n="service6_desc">Private tours of the Kremlin, after-hours museum access, and meetings with renowned Russian artists and cultural figures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2 data-i18n="contact_title">Contact Our Concierge</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 data-i18n="contact_heading">Connect With Our Luxury Specialists</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact_address_title">Our Headquarters</h4>
+                            <p data-i18n="contact_address_text">Tverskaya Street 10, Moscow, Russia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact_phone_title">Phone</h4>
+                            <p data-i18n="contact_phone_text">+7 (495) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4 data-i18n="contact_email_title">Email</h4>
+                            <p><a href="mailto:concierge@moscowelite.com" data-i18n="contact_email_text">concierge@moscowelite.com</a></p>
+                        </div>
+                    </div>
+                </div>
+                <h4 data-i18n="contact_direct_message">Direct Messaging:</h4>
+                <div class="social-links">
+                    <a href="https://wa.me/79501234567" class="social-link" aria-label="Chat on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://t.me/moscowelite" class="social-link" aria-label="Chat on Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="weixin://dl/chat?moscowelite" class="social-link" aria-label="Chat on WeChat">
+                        <i class="fab fa-weixin"></i>
+                    </a>
+                    <a href="mailto:concierge@moscowelite.com" class="social-link" aria-label="Send an email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="conciergeForm">
+                    <div class="form-group">
+                        <input type="text" data-i18n-placeholder="your_name" placeholder="Your Name" required aria-label="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" data-i18n-placeholder="your_email" placeholder="Your Email" required aria-label="Your Email">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" data-i18n-placeholder="your_phone" placeholder="Your Phone" aria-label="Your Phone">
+                    </div>
+                    <div class="form-group">
+                        <select required aria-label="Country of Residence" style="background-color: #1E1E1E;" data-i18n-label="country_residence">
+                            <option value="" disabled selected data-i18n="select_country">Country of Residence</option>
+                            <option value="china" data-i18n="country_china">China</option>
+                            <option value="uae" data-i18n="country_uae">United Arab Emirates</option>
+                            <option value="saudi" data-i18n="country_saudi">Saudi Arabia</option>
+                            <option value="qatar" data-i18n="country_qatar">Qatar</option>
+                            <option value="kuwait" data-i18n="country_kuwait">Kuwait</option>
+                            <option value="other" data-i18n="country_other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea data-i18n-placeholder="how_can_we_assist" placeholder="How can we assist you?" required aria-label="Your request details"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-i18n="submit_request">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4 data-i18n="footer_brand">Moscow Elite</h4>
+                <p data-i18n="footer_desc1">Your exclusive gateway to luxury experiences in Moscow. Tailored for discerning clients from the Middle East and China.</p>
+                <p data-i18n="footer_desc2">Providing unparalleled access to Russia's finest cultural, entertainment, and lifestyle offerings.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_links_title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home" data-i18n="home">Home</a></li>
+                    <li><a href="#about" data-i18n="about">About Us</a></li>
+                    <li><a href="#services" data-i18n="services">Our Services</a></li>
+                    <li><a href="#contact" data-i18n="contact">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_service_areas_title">Service Areas</h4>
+                <ul class="footer-links">
+                    <li><a href="#services" data-i18n="service_area1">Luxury Events</a></li>
+                    <li><a href="#services" data-i18n="service_area2">Private Travel</a></li>
+                    <li><a href="#services" data-i18n="service_area3">Gourmet Experiences</a></li>
+                    <li><a href="#services" data-i18n="service_area4">Personal Shopping</a></li>
+                    <li><a href="#services" data-i18n="service_area5">Luxury Accommodations</a></li>
+                    <li><a href="#services" data-i18n="service_area6">Cultural Tours</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_newsletter_title">Newsletter</h4>
+                <p data-i18n="footer_newsletter_desc">Subscribe to receive exclusive offers and updates on premium Moscow experiences.</p>
+                <form class="footer-form">
+                    <input type="email" data-i18n-placeholder="your_email_address" placeholder="Your Email Address" required aria-label="Email address for newsletter">
+                    <button type="submit" data-i18n="subscribe">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <img src="lr.png" width="200" height="110" alt="Moscow Elite Logo">
+            <p data-i18n="copyright">&copy; 2025 Moscow Elite. All rights reserved. Luxury Concierge Services.</p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                home: "Home",
+                about: "About Us",
+                services: "Services",
+                contact: "Contact",
+                hero_title: "Exclusive Luxury Experiences in Moscow",
+                hero_subtitle: "Moscow Elite is your premier concierge service, offering bespoke luxury experiences for discerning clients from the Middle East and China seeking the finest that Russia has to offer.",
+                request_concierge: "Request Concierge",
+                about_title: "About Moscow Elite",
+                about_heading: "Redefining Luxury Concierge Services",
+                about_p1: "Founded in 2025, Moscow Elite has established itself as the premier luxury concierge service for high-net-worth individuals from the Middle East and China. We specialize in creating bespoke experiences that showcase the very best of Russian culture, luxury, and exclusivity.",
+                about_p2: "Our multilingual team of luxury specialists understands the unique preferences and cultural expectations of our international clientele. With extensive connections across Moscow's elite circles, we provide access to experiences beyond the reach of ordinary travelers.",
+                about_p3: "Whether you seek exclusive access to high-profile events, private viewings of Russia's cultural treasures, or bespoke luxury shopping experiences, Moscow Elite transforms your aspirations into unforgettable realities.",
+                services_title: "Our Premium Services",
+                service1_title: "Exclusive Events Access",
+                service1_desc: "VIP access to Moscow's most exclusive events, from ballet premieres at the Bolshoi to private gallery openings and high-society gatherings.",
+                service2_title: "Luxury Transportation",
+                service2_desc: "Chauffeur-driven luxury vehicles, private jet charters, and helicopter transfers for seamless travel throughout Russia.",
+                service3_title: "Personal Shopping",
+                service3_desc: "After-hours access to luxury boutiques, personal stylists, and curated shopping experiences with Russia's finest designers.",
+                service4_title: "Gourmet Dining",
+                service4_desc: "Reservations at Michelin-starred restaurants, private chef experiences, and exclusive culinary tours of Moscow's finest establishments.",
+                service5_title: "Luxury Accommodations",
+                service5_desc: "Access to exclusive penthouse suites, private residences, and luxury hotel partnerships throughout Moscow and beyond.",
+                service6_title: "Cultural Experiences",
+                service6_desc: "Private tours of the Kremlin, after-hours museum access, and meetings with renowned Russian artists and cultural figures.",
+                contact_title: "Contact Our Concierge",
+                contact_heading: "Connect With Our Luxury Specialists",
+                contact_address_title: "Our Headquarters",
+                contact_address_text: "Tverskaya Street 10, Moscow, Russia",
+                contact_phone_title: "Phone",
+                contact_phone_text: "+7 (495) 123-4567",
+                contact_email_title: "Email",
+                contact_email_text: "concierge@moscowelite.com",
+                contact_direct_message: "Direct Messaging:",
+                your_name: "Your Name",
+                your_email: "Your Email",
+                your_phone: "Your Phone",
+                select_country: "Country of Residence",
+                country_china: "China",
+                country_uae: "United Arab Emirates",
+                country_saudi: "Saudi Arabia",
+                country_qatar: "Qatar",
+                country_kuwait: "Kuwait",
+                country_other: "Other",
+                how_can_we_assist: "How can we assist you?",
+                submit_request: "Submit Request",
+                footer_brand: "Moscow Elite",
+                footer_desc1: "Your exclusive gateway to luxury experiences in Moscow. Tailored for discerning clients from the Middle East and China.",
+                footer_desc2: "Providing unparalleled access to Russia's finest cultural, entertainment, and lifestyle offerings.",
+                footer_links_title: "Quick Links",
+                privacy_policy: "Privacy Policy",
+                terms_of_service: "Terms of Service",
+                footer_service_areas_title: "Service Areas",
+                service_area1: "Luxury Events",
+                service_area2: "Private Travel",
+                service_area3: "Gourmet Experiences",
+                service_area4: "Personal Shopping",
+                service_area5: "Luxury Accommodations",
+                service_area6: "Cultural Tours",
+                footer_newsletter_title: "Newsletter",
+                footer_newsletter_desc: "Subscribe to receive exclusive offers and updates on premium Moscow experiences.",
+                your_email_address: "Your Email Address",
+                subscribe: "Subscribe",
+                copyright: "© 2025 Moscow Elite. All rights reserved. Luxury Concierge Services.",
+            },
+            ar: {
+                home: "الرئيسية",
+                about: "من نحن",
+                services: "خدماتنا",
+                contact: "اتصل بنا",
+                hero_title: "تجارب فاخرة وحصرية في موسكو",
+                hero_subtitle: "موسكو إيليت هي خدمة الكونسيرج الفاخرة المتميزة التي نقدمها لعملائنا المميزين من الشرق الأوسط والصين الذين يبحثون عن أفضل ما تقدمه روسيا.",
+                request_concierge: "طلب خدمة الكونسيرج",
+                about_title: "حول موسكو إيليت",
+                about_heading: "إعادة تعريف خدمات الكونسيرج الفاخرة",
+                about_p1: "تأسست موسكو إيليت في عام 2025، وأثبتت نفسها كخدمة كونسيرج فاخرة رائدة للأفراد ذوي الثروات العالية من الشرق الأوسط والصين. نحن متخصصون في ابتكار تجارب مصممة خصيصًا تعرض أفضل ما في الثقافة الروسية والرفاهية والحصرية.",
+                about_p2: "فريقنا متعدد اللغات من المتخصصين في الرفاهية يفهم التفضيلات الفريدة والتوقعات الثقافية لعملائنا الدوليين. بفضل علاقاتنا الواسعة عبر الدوائر النخبوية في موسكو، نوفر وصولاً إلى تجارب تتجاوز متناول المسافرين العاديين.",
+                about_p3: "سواء كنت تبحث عن وصول حصري إلى الفعاليات رفيعة المستوى، أو مشاهدات خاصة للكنوز الثقافية في روسيا، أو تجارب تسوق فاخرة مصممة خصيصًا، فإن موسكو إيليت تحول تطلعاتك إلى حقائق لا تُنسى.",
+                services_title: "خدماتنا المتميزة",
+                service1_title: "الوصول إلى الفعاليات الحصرية",
+                service1_desc: "وصول كبار الشخصيات إلى أكثر الفعاليات حصرية في موسكو، من عروض الباليه الأولى في بولشوي إلى افتتاح المعارض الفنية الخاصة والتجمعات الراقية.",
+                service2_title: "النقل الفاخر",
+                service2_desc: "سيارات فاخرة يقودها سائقون، وتأجير طائرات خاصة، ونقل بالمروحيات لرحلات سلسة في جميع أنحاء روسيا.",
+                service3_title: "التسوق الشخصي",
+                service3_desc: "وصول خارج ساعات العمل إلى المتاجر الفاخرة، ومصممي أزياء شخصيين، وتجارب تسوق منسقة مع أفضل المصممين في روسيا.",
+                service4_title: "تناول الطعام الفاخر",
+                service4_desc: "حجوزات في المطاعم الحائزة على نجمة ميشلان، وتجارب طهاة خاصين، وجولات طهي حصرية في أفضل المطاعم في موسكو.",
+                service5_title: "الإقامة الفاخرة",
+                service5_desc: "وصول إلى أجنحة بنتهاوس حصرية، ومساكن خاصة، وشراكات مع الفنادق الفاخرة في جميع أنحاء موسكو وما وراءها.",
+                service6_title: "التجارب الثقافية",
+                service6_desc: "جولات خاصة في الكرملين، ودخول المتاحف خارج ساعات العمل، ولقاءات مع الفنانين والشخصيات الثقافية الروسية المشهورة.",
+                contact_title: "اتصل بكونسيرج",
+                contact_heading: "تواصل مع خبرائنا في الرفاهية",
+                contact_address_title: "مقرنا",
+                contact_address_text: "شارع تفيرسكايا 10، موسكو، روسيا",
+                contact_phone_title: "الهاتف",
+                contact_phone_text: "7 (495) 123-4567+",
+                contact_email_title: "البريد الإلكتروني",
+                contact_email_text: "concierge@moscowelite.com",
+                contact_direct_message: "المراسلة المباشرة:",
+                your_name: "اسمك",
+                your_email: "بريدك الإلكتروني",
+                your_phone: "رقم هاتفك",
+                select_country: "بلد الإقامة",
+                country_china: "الصين",
+                country_uae: "الإمارات العربية المتحدة",
+                country_saudi: "المملكة العربية السعودية",
+                country_qatar: "قطر",
+                country_kuwait: "الكويت",
+                country_other: "أخرى",
+                how_can_we_assist: "كيف يمكننا مساعدتك؟",
+                submit_request: "إرسال الطلب",
+                footer_brand: "موسكو إيليت",
+                footer_desc1: "بوابتك الحصرية للتجارب الفاخرة في موسكو. مصممة لعملاء مميزين من الشرق الأوسط والصين.",
+                footer_desc2: "توفير وصول لا مثيل له إلى أفضل العروض الثقافية والترفيهية وأنماط الحياة في روسيا.",
+                footer_links_title: "روابط سريعة",
+                privacy_policy: "سياسة الخصوصية",
+                terms_of_service: "شروط الخدمة",
+                footer_service_areas_title: "مناطق الخدمة",
+                service_area1: "الفعاليات الفاخرة",
+                service_area2: "السفر الخاص",
+                service_area3: "تجارب تناول الطعام",
+                service_area4: "التسوق الشخصي",
+                service_area5: "الإقامة الفاخرة",
+                service_area6: "الجولات الثقافية",
+                footer_newsletter_title: "النشرة الإخبارية",
+                footer_newsletter_desc: "اشترك لتلقي العروض الحصرية والتحديثات حول تجارب موسكو الفاخرة.",
+                your_email_address: "عنوان بريدك الإلكتروني",
+                subscribe: "اشتراك",
+                copyright: "© 2025 موسكو إيليت. جميع الحقوق محفوظة. خدمات الكونسيرج الفاخرة.",
+            },
+            zh: {
+                home: "首页",
+                about: "关于我们",
+                services: "服务项目",
+                contact: "联系我们",
+                hero_title: "莫斯科尊享奢华体验",
+                hero_subtitle: "Moscow Elite是您的专属礼宾服务，为来自中东和中国的尊贵客户提供莫斯科最顶级的奢华体验。",
+                request_concierge: "申请礼宾服务",
+                about_title: "关于 Moscow Elite",
+                about_heading: "重新定义奢华礼宾服务",
+                about_p1: "Moscow Elite成立于2025年，已成为为来自中东和中国的富裕人士提供服务的首选奢华礼宾公司。我们专注于打造独特的定制体验，展示俄罗斯文化的精髓、奢华与尊贵。",
+                about_p2: "我们的多语言专家团队深谙国际客户的独特偏好和文化期望。凭借在莫斯科精英圈层的广泛人脉，我们能为您提供普通游客无法企及的独家体验。",
+                about_p3: "无论您是想参加高端活动、私密参观俄罗斯文化瑰宝，还是享受定制的奢华购物体验，Moscow Elite都能将您的愿望变为难忘的现实。",
+                services_title: "我们的尊享服务",
+                service1_title: "独家活动通行证",
+                service1_desc: "尊享莫斯科最独家活动的VIP通行证，从大剧院芭蕾舞首演到私人画廊开幕式和高端社交聚会。",
+                service2_title: "奢华交通",
+                service2_desc: "提供专属司机接送的豪华车辆、私人飞机包机和直升机接送服务，确保您在俄罗斯的旅程顺畅无忧。",
+                service3_title: "私人购物",
+                service3_desc: "享受奢侈品精品店的非营业时间专场、私人造型师服务，以及与俄罗斯顶尖设计师合作的定制购物体验。",
+                service4_title: "美食盛宴",
+                service4_desc: "预订米其林星级餐厅、私人厨师体验以及莫斯科顶级美食机构的独家美食之旅。",
+                service5_title: "奢华住宿",
+                service5_desc: "提供莫斯科及周边地区的独家顶层公寓、私人住宅和奢华酒店合作服务。",
+                service6_title: "文化体验",
+                service6_desc: "克里姆林宫私人游览、博物馆非营业时间参观，以及与俄罗斯著名艺术家和文化名流的会面。",
+                contact_title: "联系我们的礼宾团队",
+                contact_heading: "联系我们的奢华专家",
+                contact_address_title: "我们的总部",
+                contact_address_text: "俄罗斯莫斯科特维尔大街10号",
+                contact_phone_title: "电话",
+                contact_phone_text: "+7 (495) 123-4567",
+                contact_email_title: "电子邮件",
+                contact_email_text: "concierge@moscowelite.com",
+                contact_direct_message: "即时通讯：",
+                your_name: "您的姓名",
+                your_email: "您的电子邮件",
+                your_phone: "您的电话",
+                select_country: "居住国家",
+                country_china: "中国",
+                country_uae: "阿拉伯联合酋长国",
+                country_saudi: "沙特阿拉伯",
+                country_qatar: "卡塔尔",
+                country_kuwait: "科威特",
+                country_other: "其他",
+                how_can_we_assist: "我们如何能帮助您？",
+                submit_request: "提交请求",
+                footer_brand: "Moscow Elite",
+                footer_desc1: "您的莫斯科奢华体验专属门户。专为来自中东和中国的尊贵客户定制。",
+                footer_desc2: "提供无与伦比的俄罗斯顶级文化、娱乐和生活方式体验。",
+                footer_links_title: "快速链接",
+                privacy_policy: "隐私政策",
+                terms_of_service: "服务条款",
+                footer_service_areas_title: "服务区域",
+                service_area1: "奢华活动",
+                service_area2: "私人旅行",
+                service_area3: "美食体验",
+                service_area4: "私人购物",
+                service_area5: "奢华住宿",
+                service_area6: "文化之旅",
+                footer_newsletter_title: "新闻通讯",
+                footer_newsletter_desc: "订阅以接收莫斯科高端体验的独家优惠和最新信息。",
+                your_email_address: "您的电子邮件地址",
+                subscribe: "订阅",
+                copyright: "© 2025 Moscow Elite. 保留所有权利. 奢华礼宾服务。",
+            },
+            bn: {
+                home: "হোম",
+                about: "আমাদের সম্পর্কে",
+                services: "আমাদের সেবা",
+                contact: "যোগাযোগ",
+                hero_title: "মস্কোতে এক্সক্লুসিভ বিলাসবহুল অভিজ্ঞতা",
+                hero_subtitle: "মস্কো এলিট হল আপনার প্রিমিয়ার কনসিয়ারেজ সার্ভিস, যা মধ্যপ্রাচ্য এবং চীনের বিচক্ষণ ক্লায়েন্টদের জন্য কাস্টমাইজড বিলাসবহুল অভিজ্ঞতা প্রদান করে, যারা রাশিয়ার সেরাটা উপভোগ করতে চান।",
+                request_concierge: "কনসিয়ারেজ এর জন্য অনুরোধ করুন",
+                about_title: "মস্কো এলিট সম্পর্কে",
+                about_heading: "বিলাসবহুল কনসিয়ারেজ পরিষেবা নতুন করে সংজ্ঞায়িত করা",
+                about_p1: "২০২৫ সালে প্রতিষ্ঠিত, মস্কো এলিট মধ্যপ্রাচ্য এবং চীনের উচ্চ-সম্পন্ন ব্যক্তিদের জন্য প্রিমিয়ার বিলাসবহুল কনসিয়ারেজ পরিষেবা হিসাবে নিজেকে প্রতিষ্ঠিত করেছে। আমরা এমন কাস্টমাইজড অভিজ্ঞতা তৈরি করতে পারদর্শী যা রাশিয়ান সংস্কৃতি, বিলাসিতা এবং এক্সক্লুসিভিটির সেরা দিকটি তুলে ধরে।",
+                about_p2: "আমাদের বহুভাষিক বিলাসবহুল বিশেষজ্ঞ দল আমাদের আন্তর্জাতিক ক্লায়েন্টদের অনন্য পছন্দ এবং সাংস্কৃতিক প্রত্যাশা বোঝে। মস্কোর অভিজাত মহলে আমাদের বিস্তৃত সংযোগের মাধ্যমে, আমরা সাধারণ ভ্রমণকারীদের নাগালের বাইরে থাকা অভিজ্ঞতার সুযোগ করে দিই।",
+                about_p3: "আপনি উচ্চ-প্রোফাইল ইভেন্টগুলিতে এক্সক্লুসিভ অ্যাক্সেস, রাশিয়ার সাংস্কৃতিক ভান্ডারগুলির ব্যক্তিগত দর্শন, বা কাস্টমাইজড বিলাসবহুল শপিং অভিজ্ঞতা যাই চান না কেন, মস্কো এলিট আপনার আকাঙ্ক্ষাকে অবিস্মরণীয় বাস্তবে রূপান্তরিত করে।",
+                services_title: "আমাদের প্রিমিয়াম পরিষেবা",
+                service1_title: "এক্সক্লুসিভ ইভেন্ট অ্যাক্সেস",
+                service1_desc: "বলশয় থিয়েটারে ব্যালে প্রিমিয়ার থেকে শুরু করে ব্যক্তিগত গ্যালারি উদ্বোধন এবং উচ্চ-সমাজের অনুষ্ঠানে ভিআইপি অ্যাক্সেস।",
+                service2_title: "বিলাসবহুল পরিবহন",
+                service2_desc: "রাশিয়া জুড়ে মসৃণ ভ্রমণের জন্য ড্রাইভার চালিত বিলাসবহুল গাড়ি, ব্যক্তিগত জেট চার্টার এবং হেলিকপ্টার স্থানান্তর।",
+                service3_title: "ব্যক্তিগত কেনাকাটা",
+                service3_desc: "বিলাসবহুল বুটিকগুলিতে অফিস সময়ের পরে অ্যাক্সেস, ব্যক্তিগত স্টাইলিস্ট এবং রাশিয়ার সেরা ডিজাইনারদের সাথে কিউরেটেড কেনাকাটার অভিজ্ঞতা।",
+                service4_title: "গুরমেট ডাইনিং",
+                service4_desc: "মিশেলিন-তারাযুক্ত রেস্তোরাঁয় রিজার্ভেশন, ব্যক্তিগত শেফ অভিজ্ঞতা এবং মস্কোর সেরা প্রতিষ্ঠানে এক্সক্লুসিভ রন্ধনশিল্পের ট্যুর।",
+                service5_title: "বিলাসবহুল আবাসন",
+                service5_desc: "মস্কো এবং এর বাইরে এক্সক্লুসিভ পেন্টহাউস স্যুট, ব্যক্তিগত বাসস্থান এবং বিলাসবহুল হোটেল পার্টনারশিপে অ্যাক্সেস।",
+                service6_title: "সাংস্কৃতিক অভিজ্ঞতা",
+                service6_desc: "ক্রেমলিনের ব্যক্তিগত ট্যুর, অফিস সময়ের পরে জাদুঘরে অ্যাক্সেস এবং বিখ্যাত রাশিয়ান শিল্পী ও সাংস্কৃতিক ব্যক্তিত্বদের সাথে মিটিং।",
+                contact_title: "আমাদের কনসিয়ারেজ এর সাথে যোগাযোগ করুন",
+                contact_heading: "আমাদের বিলাসবহুল বিশেষজ্ঞদের সাথে সংযোগ করুন",
+                contact_address_title: "আমাদের সদর দপ্তর",
+                contact_address_text: "Tverskaya Street 10, Moscow, Russia",
+                contact_phone_title: "ফোন",
+                contact_phone_text: "+7 (495) 123-4567",
+                contact_email_title: "ইমেইল",
+                contact_email_text: "concierge@moscowelite.com",
+                contact_direct_message: "সরাসরি মেসেজিং:",
+                your_name: "আপনার নাম",
+                your_email: "আপনার ইমেইল",
+                your_phone: "আপনার ফোন",
+                select_country: "বাসস্থান দেশ",
+                country_china: "চীন",
+                country_uae: "সংযুক্ত আরব আমিরাত",
+                country_saudi: "সৌদি আরব",
+                country_qatar: "কাতার",
+                country_kuwait: "কুয়েত",
+                country_other: "অন্যান্য",
+                how_can_we_assist: "আমরা কিভাবে আপনাকে সাহায্য করতে পারি?",
+                submit_request: "অনুরোধ জমা দিন",
+                footer_brand: "মস্কো এলিট",
+                footer_desc1: "মস্কোতে বিলাসবহুল অভিজ্ঞতার জন্য আপনার এক্সক্লুসিভ প্রবেশদ্বার। মধ্যপ্রাচ্য এবং চীনের বিচক্ষণ ক্লায়েন্টদের জন্য তৈরি।",
+                footer_desc2: "রাশিয়ার সেরা সাংস্কৃতিক, বিনোদন এবং জীবনযাত্রার অভিজ্ঞতাগুলিতে অতুলনীয় অ্যাক্সেস প্রদান করা।",
+                footer_links_title: "দ্রুত লিঙ্ক",
+                privacy_policy: "গোপনীয়তা নীতি",
+                terms_of_service: "পরিষেবার শর্তাবলী",
+                footer_service_areas_title: "পরিষেবার ক্ষেত্র",
+                service_area1: "বিলাসবহুল ইভেন্ট",
+                service_area2: "ব্যক্তিগত ভ্রমণ",
+                service_area3: "গুরমেট অভিজ্ঞতা",
+                service_area4: "ব্যক্তিগত কেনাকাটা",
+                service_area5: "বিলাসবহুল আবাসন",
+                service_area6: "সাংস্কৃতিক ট্যুর",
+                footer_newsletter_title: "নিউজলেটার",
+                footer_newsletter_desc: "প্রিমিয়াম মস্কো অভিজ্ঞতা সম্পর্কিত এক্সক্লুসিভ অফার এবং আপডেট পেতে সাবস্ক্রাইব করুন।",
+                your_email_address: "আপনার ইমেইল ঠিকানা",
+                subscribe: "সাবস্ক্রাইব করুন",
+                copyright: "© 2025 মস্কো এলিট। সর্বস্বত্ব সংরক্ষিত। বিলাসবহুল কনসিয়ারেজ পরিষেবা।",
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Set the value of both dropdowns to the selected language
+            document.getElementById('language-select').value = lang;
+            document.getElementById('language-select-mobile').value = lang;
+
+            // Set body direction for RTL languages
+            if (lang === 'ar') {
+                document.body.dir = 'rtl';
+            } else {
+                document.body.dir = 'ltr';
+            }
+        }
+
+        // Initialize with default language
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('en'); // Set default language to English
+        });
+
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const isExpanded = navMenu.classList.contains('active');
+            navToggle.setAttribute('aria-expanded', isExpanded);
+            navToggle.innerHTML = isExpanded ? 
+                '<i class="fas fa-times"></i>' : 
+                '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+
+        // Set active class on nav links based on scroll position
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Form submission
+        const conciergeForm = document.getElementById('conciergeForm');
+        
+        conciergeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your request! Our concierge team will contact you shortly.');
+            conciergeForm.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 90,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
